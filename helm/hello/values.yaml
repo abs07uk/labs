@@ -1,0 +1,14 @@
+replicaCount: 1
+image: 
+  repository: acrhrgplatformh48e.azurecr.io/aks-helloworld
+  tag: "v1"
+service: 
+  port: 80
+resources: 
+  requests: 
+    cpu: 100m
+    memory: 128Mi
+  limits: 
+    memory: 256Mi
+spot: 
+  enabled: true
