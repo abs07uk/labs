@@ -1,0 +1,15 @@
+apiVersion: v1              {{- /* Services are in the "core" API, which is just v1 */}}
+kind: Service
+metadata:
+  name: {{ .Release.Name }}            {{- /* the Service's name (and DNS name) */}}
+  labels:
+    app: {{ .Release.Name }}           {{- /* a label on the Service itself (tidy, optional) */}}
+spec:
+  type: ClusterIP                      {{- /* reachable only inside the cluster */}}
+  selector:
+    app: {{ .Release.Name }}           {{- /* send traffic to pods with this label: MUST match the Deployment's pod label */}}
+  ports:
+    - name: http                       {{- /* a label for the port (useful when there are several) */}}
+      port: {{ .Values.service.port }}         {{- /* the port callers use */}}
+      targetPort: {{ .Values.service.port }}   {{- /* the port the container listens on */}}
+      protocol: TCP   
